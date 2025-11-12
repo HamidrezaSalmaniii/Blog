@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}All My Posts {% endblock title %}
+
+{% block css_file %}
+    <link rel= "stylesheet" href="{% static 'blog/post.css' %}"/>
+    <link rel= "stylesheet" href="{% static 'blog/all-posts.css' %}"/>
+{% endblock css_file %}
+
+{% block content %}
+    <section id= "all-posts">
+        <h2>My Collected Posts</h2>
+
+        <ul>
+            {% for post in all_posts %}
+                <div class="post">{% include 'blog/includes/post.html' %}</div>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock content%}
